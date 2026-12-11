@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-section[id]{scroll-margin-top:var(--head-h,111px)}
+section[id]{scroll-margin-top:calc(var(--head-h,97px) + var(--nav-h,48px))}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 body.lock{overflow:hidden}
 img,svg{display:block;max-width:100%}
@@ -52,7 +52,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .util-flags-view.is-sliding:hover .util-flags{animation-play-state:paused}
 @keyframes flagsSlide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
-  .util-flags-view.is-sliding{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .util-flags-view.is-sliding{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:none;-ms-overflow-style:none}
+  .util-flags-view.is-sliding::-webkit-scrollbar{display:none}
   .util-flags-view.is-sliding .util-flags{animation:none}
 }
 .util-flags img{display:block;width:24px;height:18px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
@@ -91,7 +92,7 @@ footer .logo-img{height:62px}
 .head-cta{display:flex;gap:8px}
 
 /* ---------- Əsas menyu ---------- */
-.mainnav{background:var(--white);border-bottom:1px solid var(--line)}
+.mainnav{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:var(--head-h,97px);z-index:39}
 .mainnav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .mainnav ul::-webkit-scrollbar{display:none}
 .mainnav a{display:block;padding:12px 14px;font-weight:600;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}

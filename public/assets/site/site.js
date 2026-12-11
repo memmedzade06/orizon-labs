@@ -172,9 +172,14 @@
     renderGrid();
   });
   $("#searchForm").addEventListener("submit", e => {
-    e.preventDefault(); query = $("#q").value; renderGrid();
+    e.preventDefault();
+    query = $("#q").value;
     sugHide();
-    $("#products").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    renderGrid();
+    // Yalnız sorğu boş deyil və uyğun məhsul tapılıbsa məhsullara sürüş
+    if (query.trim() && filtered().length) {
+      $("#products").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    }
   });
 
   /* ---- Anında axtarış təklifləri (dropdown) ---- */
@@ -681,12 +686,20 @@
       onNavScroll();
     }
 
-    // Menyu keçidləri: bölmə yapışqan başlığın altında qalmasın — boşluq başlığın real hündürlüyü qədər
+    // Menyu keçidləri: bölmə yapışqan başlıq + menyunun altında qalmasın — boşluq onların real hündürlüyü qədər
     const stickyHead = $(".header");
+    const stickyNav  = $(".mainnav");
     if (stickyHead) {
-      const setHeadH = () => document.documentElement.style.setProperty("--head-h", stickyHead.offsetHeight + "px");
+      const setHeadH = () => {
+        document.documentElement.style.setProperty("--head-h", stickyHead.offsetHeight + "px");
+        if (stickyNav) document.documentElement.style.setProperty("--nav-h", stickyNav.offsetHeight + "px");
+      };
       window.addEventListener("resize", setHeadH);
-      if ("ResizeObserver" in window) new ResizeObserver(setHeadH).observe(stickyHead);
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(setHeadH);
+        ro.observe(stickyHead);
+        if (stickyNav) ro.observe(stickyNav);
+      }
       setHeadH();
     }
 
